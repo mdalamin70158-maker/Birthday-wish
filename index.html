@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Surprise for Tarif! 🎂</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 550px;
+            width: 100%;
+        }
+        #timer {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff4d6d;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 12px;
+            margin: 20px 0;
+            letter-spacing: 1px;
+        }
+        #unlocked-content {
+            display: none;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        h1 {
+            color: #ffd166;
+            font-size: 1.9rem;
+            margin-bottom: 20px;
+        }
+        .wish-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #f8f9fa;
+        }
+        .divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 20px auto;
+            width: 60%;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <!-- লক থাকা অবস্থায় যা দেখাবে -->
+        <div id="locked-screen">
+            <h2>🔒 একটি বিশেষ সারপ্রাইজ লক করা আছে</h2>
+            <p>সারপ্রাইজটি আনলক হতে আর মাত্র বাকি:</p>
+            <div id="timer">লোড হচ্ছে...</div>
+            <p style="font-size: 0.9rem; color: #ccc;">৩১ ডিসেম্বর রাত ঠিক ১২টা বাজলেই পেজটি অটোমেটিক খুলে যাবে! ❤️</p>
+        </div>
+
+        <!-- আনলক হওয়ার পর যা দেখাবে -->
+        <div id="unlocked-content">
+            <h1>🎉 শুভ জন্মদিন, তারিফ! 🎂❤️</h1>
+
+            <p class="wish-text">
+                "শুভ জন্মদিন, আমার প্রিয় মানুষ! 🥰 তুমি পাশে থাকলে সবকিছু সহজ লাগে। সারাজীবন এভাবেই পাশে থেকো। অনেক ভালোবাসা তোমার জন্য।"
+            </p>
+
+            <div class="divider"></div>
+
+            <p class="wish-text">
+                "তুমি আমার জীবনে আসার পর থেকে প্রতিটা দিনই বিশেষ হয়ে উঠেছে। তোমার হাসি, তোমার যত্ন আর তোমার ভালোবাসা আমার সবচেয়ে বড় পাওয়া। আজকের দিনটা তোমার মতোই সুন্দর হোক। ভালোবাসি তোমাকে, অনেক অনেক।"
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ৩১ ডিসেম্বর রাত ১২টা (অর্থাৎ ১ জানুয়ারি ২০২৭, রাত ০০:০০:০০)
+        const unlockDate = new Date("January 1, 2027 00:00:00").getTime();
+
+        const countdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = unlockDate - now;
+
+            if (distance <= 0) {
+                clearInterval(countdown);
+                document.getElementById("timer").textContent = "শুভ জন্মদিন! 🎉";
+                document.getElementById("locked-screen").style.display = "none";
+                document.getElementById("unlocked-content").style.display = "block";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("timer").textContent =
+                days + " দিন " + hours + " ঘণ্টা " + minutes + " মিনিট " + seconds + " সেকেন্ড";
+        }, 1000);
+
+        // Show the correct state immediately, without waiting for the first interval tick.
+        if (Date.now() >= unlockDate) {
+            clearInterval(countdown);
+            document.getElementById("locked-screen").style.display = "none";
+            document.getElementById("unlocked-content").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
